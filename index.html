@@ -95,6 +95,11 @@ h2{
   aspect-ratio:4/5;width:100%;color:var(--ink-muted-48);
   padding:16px;
 }
+.photo:has(img){border:0;padding:0;background:none;display:block;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.shot{display:flex;gap:clamp(8px,1.1vw,14px);align-items:flex-start;min-width:0}
+.photo.pair{aspect-ratio:1.18;flex:0 0 46%;min-height:0}
+.slide.dense .photo.pair{aspect-ratio:1.18;flex:0 0 46%;min-height:0}
 .photo b{display:block;font-size:13px;font-weight:600;color:#8a8a8c}
 .photo span{font-size:11px;line-height:1.5}
 
@@ -217,8 +222,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
         <p class="small">CELINE HOMME · Leopard-Print Goat Hair Coat · 정가 기준 · <span class="tag">관측</span></p>
       </div>
       <div class="photo">
-        <b>런웨이 사진 자리</b>
-        <span>4:5 세로 · 482×602 이상 · 자세한 내용은 <code>IMAGES.md</code><br>생성 후 <code>library.md</code> 등록 → 교체</span>
+        <img src="images/01_hook.jpg" alt="빈 스튜디오에 선 인물이 어깨가 넓은 차콜 울 롱코트를 입고 있다">
       </div>
     </div>
   </div>
@@ -490,8 +494,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
           그들은 입문 발판이 훨씬 높다. 세 칸을 모두 걸어 <b style="color:#ccc">114개 중 7개</b>로 좁혔다.</p>
       </div>
       <div class="photo wide">
-        <b>생성 이미지 자리 — 무드 (3:2 가로)</b>
-        <span>3:2 가로 · 482×321 이상 · 자세한 내용은 <code>IMAGES.md</code><br>생성 후 <code>library.md</code> 등록 → 교체</span>
+        <img src="images/09_mood.jpg" alt="콘크리트 바닥에 차콜 울·검정 레더·토프 울 원단이 어긋나게 쌓여 있다">
       </div>
     </div>
     <hr class="rule">
@@ -581,9 +584,15 @@ svg{display:block;width:100%;height:auto;overflow:visible}
           <tr><td>울 스카프</td><td>1</td><td>265</td><td>SCARVES 265</td></tr>
           <tr><td>립 삭스</td><td>2</td><td>150</td><td>SOCKS 150</td></tr>
         </table></div>
-        <div class="photo band">
-          <b>생성 이미지 자리 — 쇼피스 2벌 (3:1 가로)</b>
-          <span>3:1 가로 · 567×189 이상 · 자세한 내용은 <code>IMAGES.md</code></span>
+        <div class="shot">
+          <div class="photo pair">
+            <img src="images/11_showpiece.jpg" alt="금속 행거에 차콜 울 롱코트와 검정 레더 블루종이 나란히 걸려 있다">
+          </div>
+          <p class="note"><b style="color:#fff;font-size:13px">쇼피스 2벌</b><br>
+            왼쪽 오버사이즈 울 코트 <b style="color:#ccc">2,300 USD</b><br>
+            오른쪽 레더 블루종 <b style="color:#ccc">2,700 USD</b><br><br>
+            둘이 정가 합계 24,177 USD의 <b style="color:#ccc">20.7%</b>를 차지한다.
+            벌수로는 30벌 중 2벌, <b style="color:#ccc">6.7%</b>다.</p>
         </div>
       </div>
     </div>
