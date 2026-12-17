@@ -123,7 +123,9 @@ tr.lead td{font-weight:600}
 .finding .t{font-family:var(--display);font-weight:600;font-size:clamp(14px,1.75vw,22px);line-height:1.3;letter-spacing:-.018em;margin:0 0 4px}
 .finding .d{font-size:clamp(11px,1.05vw,13px);color:var(--body-muted);line-height:1.5;margin:0;font-weight:300}
 
-.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1px;background:#3a3a3c;border:1px solid #3a3a3c}
+.limits{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#3a3a3c;border:1px solid #3a3a3c}
+@media (max-width:900px){.limits{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.limits{grid-template-columns:1fr}}
 .limit{background:var(--tile-1);padding:clamp(12px,2vh,20px) clamp(12px,1.4vw,20px)}
 .limit b{display:block;font-family:var(--display);font-size:clamp(13px,1.45vw,17px);font-weight:600;margin-bottom:6px;letter-spacing:-.018em}
 .limit p{margin:0;font-size:clamp(11px,1.02vw,13px);line-height:1.55;color:var(--body-muted);font-weight:300}
@@ -619,39 +621,38 @@ svg{display:block;width:100%;height:auto;overflow:visible}
     <span class="right">12 / 14</span>
   </nav>
   <div class="body">
-    <h2>두 번 실험했고, 두 번 다 판단 보류였습니다</h2>
+    <h2>두 번 실험했고, 합쳐도 판단 보류였습니다</h2>
     <div class="cols">
       <div class="stack">
         <div class="tw"><table>
-          <tr><th>2차 · 쇼피스 앵커</th><th>인원</th><th>중앙 구간</th></tr>
-          <tr><td>A — 재킷 단독</td><td>7</td><td>3구간 (10~15만원)</td></tr>
-          <tr><td>B — 코트가 옆에</td><td>5</td><td>4구간 (15~20만원)</td></tr>
-          <tr class="lead"><td>차이 (B − A)</td><td>12</td><td class="hi">+1구간</td></tr>
-          <tr class="lead"><td>95% 신뢰구간</td><td>—</td><td class="hi">−0.94 ~ +1.85구간</td></tr>
-          <tr><td>Mann-Whitney p</td><td>—</td><td>0.439</td></tr>
+          <tr><th>2차 · 쇼피스 앵커</th><th>n</th><th>중앙 구간</th></tr>
+          <tr><td>A — 재킷 단독</td><td>8</td><td>3구간 (10~15만원)</td></tr>
+          <tr><td>B — 코트가 옆에</td><td>6</td><td>4구간 (15~20만원)</td></tr>
+          <tr class="lead"><td>차이 (B − A)</td><td>14</td><td class="hi">+0.5구간</td></tr>
+          <tr class="lead"><td>95% 신뢰구간</td><td>—</td><td class="hi">−0.75 ~ +1.50</td></tr>
         </table></div>
-        <p class="note">방향은 가설대로(+)다 — 코트가 옆에 있던 B군이 한 구간 높게 봤다.
-          그런데 <b style="color:#ccc">신뢰구간이 0을 지난다.</b>
-          '차이 없음'도 이 데이터와 모순되지 않는다. <span class="src">근거 08</span></p>
+        <p class="note">방향은 가설대로다 — 코트가 옆에 있던 B군이 반 구간 높게 봤다.
+          Mann-Whitney p=0.485 · 순열검정 p=0.578 · 배정 균형 p=0.791.
+          <b style="color:#ccc">신뢰구간이 0을 지난다.</b> <span class="src">근거 08</span></p>
       </div>
       <div class="stack">
         <div class="tw"><table>
-          <tr><th>두 실험을 나란히</th><th>n</th><th>r</th><th>95% CI</th></tr>
-          <tr><td>1차 · 배경 톤</td><td>22</td><td>+0.08</td><td>−0.35 ~ +0.49</td></tr>
-          <tr><td>2차 · 쇼피스 앵커</td><td>12</td><td>+0.29</td><td>−0.34 ~ +0.74</td></tr>
+          <tr><th>두 실험을 합치면</th><th>n</th><th>효과크기 r</th><th>p</th></tr>
+          <tr><td>1차 · 배경 톤</td><td>22</td><td>+0.083</td><td>0.767</td></tr>
+          <tr><td>2차 · 쇼피스 앵커</td><td>14</td><td>+0.229</td><td>0.485</td></tr>
+          <tr class="lead"><td>통합 (메타분석)</td><td class="hi">36</td><td class="hi">+0.137</td><td>0.450</td></tr>
+          <tr class="lead"><td>95% 신뢰구간</td><td>—</td><td class="hi" colspan="2">−0.216 ~ +0.459</td></tr>
         </table></div>
-        <p class="note"><b style="color:#fff;font-size:13px">합치지 않았다.</b>
-          조작한 변수(배경 톤 vs 이웃 상품)도, 자극도, 응답 척도(원 vs 구간)도 다르다.
-          같은 축(rank-biserial)에 올려 비교만 했다. <b style="color:#ccc">두 번 다 CI가 0을 지난다.</b></p>
-        <p class="note"><b style="color:#fff;font-size:13px">얼마나 더 필요한가</b><br>
-          관측된 효과를 80% 검정력으로 잡으려면 <b style="color:#ccc">총 90명</b>(집단당 45명).
-          지금 12명이니 <b style="color:#ccc">78명이 더</b> 필요하다.</p>
+        <p class="note"><b style="color:#fff;font-size:13px">원자료는 합치지 않았다.</b>
+          1차는 원 단위(58,000원), 2차는 구간 번호(3구간) — 평균을 낼 수 없다.
+          효과크기를 표준화해 가중평균했다(Fisher z · n−3).
+          이질성 <b style="color:#ccc">Q=0.16, p=0.691</b> 로 두 실험이 서로 어긋나지 않는다.</p>
       </div>
     </div>
     <hr class="rule">
-    <p class="punch">방향은 맞았지만 <em>12명</em>으로는 확정 못 한다 —<br><em>78명</em>이 더 있어야 한다</p>
-    <p class="small"><span class="tag">실험</span> <code>08_anchor.ipynb</code> · 원자료 <code>anchor_responses.csv</code> ·
-      순서형이라 Mann-Whitney가 주 결과 · 순열검정 2만 회 p=0.564 · 배정 이항검정 p=0.774</p>
+    <p class="punch">참여자 <em>36명</em>을 합쳐도 신뢰구간이 0을 지난다 —<br>확정하려면 <em>410명</em>이 필요하다</p>
+    <p class="small"><span class="tag">실험</span> <code>08_anchor.ipynb</code> · <code>08_meta.csv</code> ·
+      수집 마감 2026-12-17 19:00 KST (컷오프를 코드에 고정) · 자극 쌍은 한 원본 파생, 재킷 픽셀 차 0</p>
   </div>
   <div class="dots"></div><div class="pageno">12</div>
 </section>
@@ -664,20 +665,29 @@ svg{display:block;width:100%;height:auto;overflow:visible}
     <span class="right">13 / 14</span>
   </nav>
   <div class="body">
-    <h2>이 데이터로 말할 수 없는 것</h2>
+    <h2>말할 수 없는 것 — 양쪽 다</h2>
     <div class="limits">
-      <div class="limit"><b><span class="no">없음</span> 판매량</b>
-        <p>몇 개가 팔렸는지 모른다. “안 팔리는 옷”인지조차 확인할 수 없다. 가격표만 있다.</p></div>
-      <div class="limit"><b><span class="no">없음</span> 구매자 정보</b>
-        <p>누가 어느 칸을 먼저 사는지 모른다. ‘입문·주력·상징’은 가격과 카테고리로 내가 붙인 이름이다.</p></div>
-      <div class="limit"><b><span class="no">하루치</span> 2023-11-17</b>
-        <p>특정 날짜에 한 번 수집한 스냅샷이다. 시즌이 바뀌면 할인 비율은 달라진다.</p></div>
-      <div class="limit"><b><span class="no">편집숍</span> 브랜드가 아니다</b>
-        <p>무엇을 올릴지는 편집숍이 정한다. 상품 수는 브랜드의 기획이 아니라 그곳의 구색이다.</p></div>
+      <div class="limit"><b><span class="no">관측</span> 판매량이 없다</b>
+        <p>57,905개는 그날 <b style="color:#ccc">올라와 있던 상품</b>이지 팔린 상품이 아니다.
+          “안 팔리는 옷”인지조차 확인할 수 없다.</p></div>
+      <div class="limit"><b><span class="no">관측</span> 하루치 스냅샷</b>
+        <p>2023-11-17 한 번이다. 시즌이 바뀌면 할인 비율(13.2/34.3/22.2%)은 달라진다.</p></div>
+      <div class="limit"><b><span class="no">관측</span> 브랜드가 아니라 편집숍</b>
+        <p>무엇을 올릴지는 편집숍이 정한다. 339개 브랜드가 주력에 깔았다는 건
+          <b style="color:#ccc">그곳의 구색</b>이지 브랜드의 기획이 아니다.</p></div>
+      <div class="limit"><b><span class="no">실험</span> 36명으로는 부족하다</b>
+        <p>두 실험 모두 CI가 0을 지난다. 통합 추정치를 확정하려면
+          <b style="color:#ccc">410명</b>이 필요하다 — 374명이 모자란다.</p></div>
+      <div class="limit"><b><span class="no">실험</span> 일반화 범위</b>
+        <p>이 재킷 한 벌, 이 코트 하나, 이 참여자들에 한정된다. 다른 상품에서도 같을지는 모른다.</p></div>
+      <div class="limit"><b><span class="no">해석</span> 단계 이름은 내가 붙였다</b>
+        <p>‘입문·주력·상징’, ‘쇼피스’는 가격과 카테고리로 지은 이름이다.
+          누가 무엇을 먼저 사는지는 데이터에 없다.</p></div>
     </div>
     <hr class="rule">
-    <p class="punch">관측 데이터는 <em>함께 나타나는 것</em>까지만<br>보여준다</p>
-    <p class="small">무엇이 무엇을 만들었는지 말하려면 변수 하나만 바꾼 실험이 필요하다. <span class="tag">관측</span></p>
+    <p class="punch">관측은 <em>57,905개</em>로 배치를 보여줬고<br>실험은 <em>36명</em>으로 아직 아무것도 확정 못 했다</p>
+    <p class="small">둘의 비대칭이 이 발표의 요점이다 — 상관은 싸고, 인과는 비싸다.
+      <span class="tag">관측</span> <span class="tag">실험</span></p>
   </div>
   <div class="dots"></div><div class="pageno">13</div>
 </section>
@@ -691,12 +701,15 @@ svg{display:block;width:100%;height:auto;overflow:visible}
   <div class="body">
     <h1>이제 이 옷이<br>왜 존재하는지<br>아시겠죠?</h1>
     <hr class="rule">
-    <p class="punch">꼭대기 칸에 상품 <em>17,308</em>개가 있고<br>그 칸은 입문의 <em>3.09배</em> 가격이다</p>
-    <p class="lede">정확히는 — 비싼 옷이 <b style="color:#fff;font-weight:600">맨 윗칸에 모여 있다</b>는 것까지가
-      이 데이터가 보여주는 전부다. 그 옷이 팔리는지, 브랜드가 무엇을 노렸는지는
-      <b style="color:#fff;font-weight:600">가격표에 적혀 있지 않다.</b></p>
-    <p class="small">출처 D-05 · D-06 → D-07 <code>clean.csv</code> · 분석 <code>06_ladder.ipynb</code> ·
-      결과표 <code>02_content/results/</code> · 수집일 2023-11-17 <span class="tag">관측</span></p>
+    <p class="punch">관측 <em>57,905</em>개는 <em>3.09배</em>를 보여줬고<br>실험 <em>36명</em>은 아무것도 확정 못 했다</p>
+    <p class="lede">가격표가 보여준 건 <b style="color:#fff;font-weight:600">배치</b>까지입니다 —
+      비싼 옷이 맨 윗칸에 모여 있다는 것. 그 옷이 <b style="color:#fff;font-weight:600">무엇을 하는지</b>를
+      물으려면 한 변수만 바꿔 실험해야 했고, 두 번 해도 답이 안 나왔습니다.
+      <b style="color:#fff;font-weight:600">상관은 5만 7천 개로 보이고, 인과는 410명이 필요합니다.</b></p>
+    <p class="small">관측 <code>clean.csv</code> · <code>06_ladder</code> · <code>07_brand_design</code> ·
+      실험 <code>08_anchor</code> · 결과표 <code>02_content/results/</code> ·
+      수집 2023-11-17(관측) · 2026-12-17(실험)
+      <span class="tag">관측</span> <span class="tag">실험</span></p>
   </div>
   <div class="dots"></div><div class="pageno">14</div>
 </section>
