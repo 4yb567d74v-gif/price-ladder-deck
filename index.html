@@ -139,6 +139,11 @@ tr.lead td{font-weight:600}
 .limit .no{color:var(--accent);font-weight:600}
 .photo.stim{aspect-ratio:1.18;max-width:430px;margin:0 auto;flex:none}
 .photo.sq{aspect-ratio:1/1}
+.recall{display:flex;gap:clamp(8px,1vw,14px);align-items:flex-start;min-width:0}
+.recall>div{flex:0 0 26%;min-width:0}
+.recall .photo.thumb{aspect-ratio:1.18;min-height:0;flex:none}
+.recall span{display:block;font-size:10px;color:var(--ink-muted-48);margin-top:4px;line-height:1.35}
+.recall .note{flex:1;font-size:clamp(9px,.95vw,11px)}
 .slide.dense .photo.stim{aspect-ratio:1.18;max-width:430px;margin:0 auto;flex:none;min-height:0}
 
 /* 설계 섹션 */
@@ -157,8 +162,25 @@ td .src{margin-left:0}
 .rung em{font-style:normal;font-size:10px;color:#8a8a8c;display:block;line-height:1.45}
 .note{font-size:clamp(10px,1vw,12px);color:var(--ink-muted-48);line-height:1.5;margin:0}
 
+/* 세 칸 제품 예시 (가상 브랜드 설계안) */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,.9vw,12px);min-width:0}
+.trio figure{margin:0;min-width:0}
+.trio b{display:block;font-family:var(--display);font-weight:600;
+  font-size:clamp(11px,1.1vw,15px);letter-spacing:-.015em;margin-top:6px}
+.trio span{display:block;font-size:10px;color:var(--ink-muted-48);margin-top:2px}
+.trio figure.top b{color:var(--accent)}
+.trio .photo{aspect-ratio:1/1;max-height:clamp(96px,17vh,195px);min-height:0;flex:none}
+.slide.dense .trio .photo{aspect-ratio:1/1;max-height:clamp(96px,17vh,195px);min-height:0;flex:none}
+
+/* 옆 칸 높이에 맞춰 늘어나는 사진 — 슬라이드 높이를 늘리지 않는다 */
+.cols.tie{align-items:stretch}
+.photo.fill{aspect-ratio:auto;position:relative;min-height:0;overflow:hidden}
+.photo.fill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.cap{aspect-ratio:1/1;max-width:clamp(170px,20vw,250px);margin-left:auto}
+
+
 /* 정보 밀도가 높은 슬라이드 — 720p 세로에 맞춘다 */
-.slide.dense .body{justify-content:flex-start;gap:clamp(7px,1.25vh,14px);overflow:hidden}
+.slide.dense .body{justify-content:center;gap:clamp(7px,1.25vh,14px);overflow:hidden}
 .slide.dense h2{font-size:clamp(19px,2.55vw,31px)}
 .slide.dense .punch{font-size:clamp(16px,2.25vw,28px)}
 .slide.dense .lede{font-size:clamp(11px,1.1vw,15px);line-height:1.45;max-width:none}
@@ -289,6 +311,40 @@ svg{display:block;width:100%;height:auto;overflow:visible}
   .slide{overflow:visible}
 }
 @media print{.hint{display:none}}
+/* 세로가 짧은 화면(720p 프로젝터·노트북)에서 마지막 출처 줄이 잘리지 않게 */
+@media (max-height:860px){
+  .body{gap:clamp(8px,1.6vh,18px)}
+  .body>svg{max-height:38vh}
+  h2{font-size:clamp(22px,3.3vw,38px)}
+  .punch{font-size:clamp(19px,2.9vw,35px)}
+  .lede{font-size:clamp(13px,1.4vw,17px)}
+  .slide.dense .body{justify-content:flex-start;gap:clamp(5px,.95vh,10px)}
+  .slide.dense h2{font-size:clamp(18px,2.3vw,27px)}
+  .slide.dense .punch{font-size:clamp(15px,2vw,24px)}
+}
+/* 720p·768p 에서 한 단계 더 조인다 */
+@media (max-height:800px){
+  .body{gap:clamp(6px,1.3vh,14px)}
+  .punch{font-size:clamp(18px,2.6vw,31px)}
+  .slide.dense .body{gap:clamp(4px,.8vh,9px)}
+  .slide.dense .lede{font-size:clamp(10px,1vw,13px)}
+  .slide.dense .note{font-size:clamp(9px,.88vw,11px)}
+  .slide.dense .small{font-size:clamp(8px,.85vw,11px)}
+  .slide.dense .rung em{font-size:9px;line-height:1.4}
+  .slide.dense .rung>b{font-size:clamp(15px,2vw,24px)}
+  .slide.dense .trio .photo{max-height:clamp(86px,13.5vh,150px)}
+  .trio .photo{max-height:clamp(86px,13.5vh,150px)}
+  .slide.dense .photo.stim{max-width:clamp(200px,23vw,330px)}
+  .slide.dense .photo.pair{flex:0 0 31%}
+  .slide.dense .body>svg{max-height:26vh}
+  .slide.dark .punch{font-size:clamp(17px,2.4vw,29px)}
+}
+@media (max-height:740px){
+  .slide.dense .body{gap:clamp(3px,.65vh,8px)}
+  .slide.dense .punch{font-size:clamp(14px,1.85vw,22px)}
+  .slide.dark .punch{font-size:clamp(16px,2.2vw,27px)}
+  .slide.dense .recall .photo.thumb{max-width:clamp(80px,11vw,140px)}
+}
 </style>
 </head>
 <body>
@@ -327,10 +383,15 @@ svg{display:block;width:100%;height:auto;overflow:visible}
     <span class="right">02 / 13</span>
   </nav>
   <div class="body">
-    <h2>아무도 안 살 것 같은 옷을<br>브랜드는 왜 계속 만들까?</h2>
-    <p class="lede">팔림새를 물어보려면 판매 기록이 있어야 한다. 그건 없다.
-      대신 <b style="color:#fff;font-weight:600">값이 매겨진 상품이 어떻게 배치돼 있는지</b>는 볼 수 있다.
-      가격표만으로 답할 수 있는 질문으로 바꿔본다.</p>
+    <div class="cols narrow">
+      <div class="stack">
+        <h2>아무도 안 살 것 같은 옷을<br>브랜드는 왜 계속 만들까?</h2>
+        <p class="lede">팔림새를 물어보려면 판매 기록이 있어야 한다. 그건 없다.
+          대신 <b style="color:#fff;font-weight:600">값이 매겨진 상품이 어떻게 배치돼 있는지</b>는 볼 수 있다.
+          가격표만으로 답할 수 있는 질문으로 바꿔본다.</p>
+      </div>
+      <div class="photo cap"><img src="images/02_tag.jpg" alt="차콜 니트 위에 아무 글자도 없는 빈 종이 가격표가 끈에 매달려 있다"></div>
+    </div>
     <hr class="rule">
     <p class="punch">상품 <em>57,905</em>개의 가격표로<br>답할 수 있는 질문만 남긴다</p>
     <p class="small">바꾼 질문 — “브랜드는 어느 가격대에 몇 개의 상품을 올려두는가?” <span class="tag">관측</span></p>
@@ -347,10 +408,12 @@ svg{display:block;width:100%;height:auto;overflow:visible}
   </nav>
   <div class="body">
     <h2>명품 편집숍 두 곳의 가격표</h2>
-    <div class="stats">
+    <div class="cols narrow tie">
+      <div class="stack">
+      <div class="stats">
       <div class="stat"><b>2</b><span>플랫폼<br>Net-a-Porter(여성)<br>Mr Porter(남성)</span></div>
       <div class="stat"><b>미국</b><span>국가 · 통화 USD<br>두 곳이 같은 국가·통화</span></div>
-      <div class="stat"><b>2023-11-17</b><span>수집 날짜<br>하루치 단일 스냅샷</span></div>
+      <div class="stat"><b style="font-size:clamp(15px,1.95vw,24px)">2023-11-17</b><span>수집 날짜<br>하루치 단일 스냅샷</span></div>
       <div class="stat"><b>57,905</b><span>상품 수<br>의류·신발·가방·액세서리</span></div>
       <div class="stat"><b>448</b><span>브랜드 수<br>상품 30개 이상만</span></div>
     </div>
@@ -360,6 +423,9 @@ svg{display:block;width:100%;height:auto;overflow:visible}
       <rect x="0" y="42" width="628" height="18" fill="#4a4a4c"/><text class="ax" x="638" y="56">64,831 의류·신발·가방·액세서리</text>
       <rect x="0" y="64" width="561" height="18" fill="#2997ff"/><text class="vl" x="571" y="78" style="font-size:13px">57,905 브랜드 30개 이상</text>
     </svg>
+      </div>
+      <div class="photo fill"><img src="images/03_rail.jpg" alt="창고형 공간의 금속 행거에 회색·차콜 겉옷이 빽빽하게 걸려 있다"></div>
+    </div>
     <hr class="rule">
     <p class="punch">원본 <em>84,661</em>개 중 <em>57,905</em>개(68.4%)를 분석에 썼다</p>
     <p class="small">뷰티·홈웨어·란제리·주얼리·시계·키즈·스포츠 제외 · 가격은 할인 전 정가 · 출처 D-05·D-06 → D-07 <span class="tag">관측</span></p>
@@ -636,15 +702,24 @@ svg{display:block;width:100%;height:auto;overflow:visible}
           RICK OWENS의 <b style="color:#ccc">0.58배</b>, ACNE STUDIOS의 <b style="color:#ccc">1.60배</b>다.</p>
       </div>
       <div class="stack">
-        <div class="tw"><table>
-          <tr><th>사다리 높이</th><th>상징 ÷ 입문</th></tr>
-          <tr><td>ACNE STUDIOS</td><td>3.12배</td></tr>
-          <tr class="lead"><td>ATELIER NOON</td><td class="hi">3.93배</td></tr>
-          <tr><td>RICK OWENS</td><td>5.84배</td></tr>
-          <tr><td>시장 전체 중앙값</td><td>3.61배</td></tr>
-        </table></div>
-        <p class="note"><b style="color:#fff;font-size:13px">높다고 비싼 브랜드가 아니다.</b>
-          입문 발판이 얕아도 사다리는 높아진다 — RICK OWENS의 입문은 352달러다.</p>
+        <p class="note">세 칸에 실제로 무엇이 걸리는가 —
+          <b style="color:#fff;font-size:12px">가상 브랜드 ATELIER NOON의 설계안</b>이다. 판매 중인 상품이 아니다.</p>
+        <div class="trio">
+          <figure>
+            <div class="photo"><img src="images/09_entry.jpg" alt="콘크리트 선반 위에 차콜 면 티셔츠 한 장이 개어져 놓여 있다"></div>
+            <b>입문 305</b><span>면 티셔츠</span>
+          </figure>
+          <figure>
+            <div class="photo"><img src="images/09_core.jpg" alt="회색 벽 행거에 차콜 울 리브 니트 한 벌이 걸려 있다"></div>
+            <b>주력 790</b><span>울 리브 니트</span>
+          </figure>
+          <figure class="top">
+            <div class="photo"><img src="images/09_icon.jpg" alt="회색 벽 행거에 차콜 울 오버사이즈 롱코트 한 벌이 걸려 있다"></div>
+            <b>상징 1,200</b><span>울 오버코트</span>
+          </figure>
+        </div>
+        <p class="note">시장 전체의 사다리 높이 중앙값은 <b style="color:#ccc">3.61배</b>다.
+          <b style="color:#fff;font-size:12px">높다고 비싼 브랜드가 아니다</b> — RICK OWENS의 입문은 352달러다.</p>
       </div>
     </div>
     <hr class="rule">
@@ -756,6 +831,13 @@ svg{display:block;width:100%;height:auto;overflow:visible}
         <p class="note"><b style="color:#fff;font-size:13px">가운데는 거의 그대로, 가장자리가 벌어졌다.</b>
           중앙값은 58,000 → 59,000원으로 <b style="color:#ccc">1,000원</b> 움직였을 뿐인데,
           B군에만 14,000원과 159,000원이 나타났다 — A군에는 38,250~90,000원밖에 없었다.</p>
+        <div class="recall">
+          <div><div class="photo thumb"><img src="images/12_thumb_A.jpg" alt="재킷 단독 자극"></div>
+            <span>A — 재킷 단독</span></div>
+          <div><div class="photo thumb"><img src="images/12_thumb_B.jpg" alt="코트가 옆에 있는 자극"></div>
+            <span>B — 코트가 옆에</span></div>
+          <p class="note" style="align-self:center">2차 실험에서 보여준 두 자극.<br>재킷 픽셀은 완전히 같다.</p>
+        </div>
       </div>
       <div class="stack">
         <div class="tw"><table>
