@@ -128,7 +128,6 @@ tr.lead td{font-weight:600}
 .limit b{display:block;font-family:var(--display);font-size:clamp(13px,1.45vw,17px);font-weight:600;margin-bottom:6px;letter-spacing:-.018em}
 .limit p{margin:0;font-size:clamp(11px,1.02vw,13px);line-height:1.55;color:var(--body-muted);font-weight:300}
 .limit .no{color:var(--accent);font-weight:600}
-td.pend{color:#6a6a6c;font-style:italic}
 .photo.stim{aspect-ratio:1.18;max-width:430px;margin:0 auto;flex:none}
 .slide.dense .photo.stim{aspect-ratio:1.18;max-width:430px;margin:0 auto;flex:none;min-height:0}
 
@@ -620,35 +619,39 @@ svg{display:block;width:100%;height:auto;overflow:visible}
     <span class="right">12 / 14</span>
   </nav>
   <div class="body">
-    <h2 id="exp-title">실험 결과</h2>
+    <h2>두 번 실험했고, 두 번 다 판단 보류였습니다</h2>
     <div class="cols">
       <div class="stack">
-        <div class="tw"><table id="exp-table">
-          <tr><th>그룹</th><th>인원</th><th>추정가 중앙값</th></tr>
-          <tr><td>A — 재킷 단독</td><td class="pend">—</td><td class="pend">수집 중</td></tr>
-          <tr><td>B — 코트가 옆에</td><td class="pend">—</td><td class="pend">수집 중</td></tr>
-          <tr class="lead"><td>차이 (B − A)</td><td>—</td><td class="pend">수집 중</td></tr>
-          <tr><td>95% 신뢰구간</td><td>—</td><td class="pend">수집 중</td></tr>
+        <div class="tw"><table>
+          <tr><th>2차 · 쇼피스 앵커</th><th>인원</th><th>중앙 구간</th></tr>
+          <tr><td>A — 재킷 단독</td><td>7</td><td>3구간 (10~15만원)</td></tr>
+          <tr><td>B — 코트가 옆에</td><td>5</td><td>4구간 (15~20만원)</td></tr>
+          <tr class="lead"><td>차이 (B − A)</td><td>12</td><td class="hi">+1구간</td></tr>
+          <tr class="lead"><td>95% 신뢰구간</td><td>—</td><td class="hi">−0.94 ~ +1.85구간</td></tr>
+          <tr><td>Mann-Whitney p</td><td>—</td><td>0.439</td></tr>
         </table></div>
-        <p class="note">순열검정 2만 회를 주 결과로 보고, Welch t·Mann-Whitney를 함께 보고한다.
-          기존 실험(<code>04_experiment</code>)과 같은 방식이다.</p>
+        <p class="note">방향은 가설대로(+)다 — 코트가 옆에 있던 B군이 한 구간 높게 봤다.
+          그런데 <b style="color:#ccc">신뢰구간이 0을 지난다.</b>
+          '차이 없음'도 이 데이터와 모순되지 않는다. <span class="src">근거 08</span></p>
       </div>
       <div class="stack">
         <div class="tw"><table>
-          <tr><th>모이는 인원</th><th>집단당</th><th>잡히는 최소 효과</th></tr>
-          <tr><td>40명</td><td>20</td><td>d = 0.89</td></tr>
-          <tr class="lead"><td>60명</td><td>30</td><td class="hi">d = 0.72</td></tr>
-          <tr><td>80명</td><td>40</td><td>d = 0.63</td></tr>
+          <tr><th>두 실험을 나란히</th><th>n</th><th>r</th><th>95% CI</th></tr>
+          <tr><td>1차 · 배경 톤</td><td>22</td><td>+0.08</td><td>−0.35 ~ +0.49</td></tr>
+          <tr><td>2차 · 쇼피스 앵커</td><td>12</td><td>+0.29</td><td>−0.34 ~ +0.74</td></tr>
         </table></div>
-        <p class="note">가격 앵커링은 보통 <b style="color:#ccc">d 0.4~0.8</b>이다.
-          40명이면 <b style="color:#ccc">판단 보류</b>가 나올 가능성이 높다 —
-          그것도 결론이다. 신뢰구간이 0을 지나는지가 핵심이다.</p>
+        <p class="note"><b style="color:#fff;font-size:13px">합치지 않았다.</b>
+          조작한 변수(배경 톤 vs 이웃 상품)도, 자극도, 응답 척도(원 vs 구간)도 다르다.
+          같은 축(rank-biserial)에 올려 비교만 했다. <b style="color:#ccc">두 번 다 CI가 0을 지난다.</b></p>
+        <p class="note"><b style="color:#fff;font-size:13px">얼마나 더 필요한가</b><br>
+          관측된 효과를 80% 검정력으로 잡으려면 <b style="color:#ccc">총 90명</b>(집단당 45명).
+          지금 12명이니 <b style="color:#ccc">78명이 더</b> 필요하다.</p>
       </div>
     </div>
     <hr class="rule">
-    <p class="punch" id="exp-punch">응답 수집 중 — 발표 전 <em>고정 수치</em>로 채운다</p>
-    <p class="small"><span class="tag">실험</span> 숫자는 <code>08_anchor.ipynb</code> 실행 결과에서만 가져온다 (<code>CLAUDE.md</code> 규칙 1) ·
-      참여 링크 <code>price-anchor-experiment</code></p>
+    <p class="punch">방향은 맞았지만 <em>12명</em>으로는 확정 못 한다 —<br><em>78명</em>이 더 있어야 한다</p>
+    <p class="small"><span class="tag">실험</span> <code>08_anchor.ipynb</code> · 원자료 <code>anchor_responses.csv</code> ·
+      순서형이라 Mann-Whitney가 주 결과 · 순열검정 2만 회 p=0.564 · 배정 이항검정 p=0.774</p>
   </div>
   <div class="dots"></div><div class="pageno">12</div>
 </section>
