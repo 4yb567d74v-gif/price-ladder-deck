@@ -118,6 +118,13 @@ td.hi{color:var(--accent);font-weight:600}
 tr.lead td{font-weight:600}
 
 .findings{display:grid;gap:1px;background:#3a3a3c;border:1px solid #3a3a3c}
+.findings3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#3a3a3c;border:1px solid #3a3a3c}
+.f3{background:var(--tile-1);padding:clamp(10px,1.7vh,18px) clamp(10px,1.3vw,18px);display:flex;flex-direction:column;gap:8px;min-width:0}
+.f3 .n{font-family:var(--display);font-weight:600;font-size:clamp(15px,1.8vw,22px);color:var(--accent);line-height:1}
+.f3 .t{font-family:var(--display);font-weight:600;font-size:clamp(13px,1.5vw,18px);line-height:1.25;letter-spacing:-.018em;margin:0}
+.f3 .d{font-size:clamp(10px,1vw,12px);color:var(--body-muted);line-height:1.5;margin:0;font-weight:300}
+.f3 svg{margin:2px 0}
+@media (max-width:760px){.findings3{grid-template-columns:1fr}}
 .finding{background:var(--tile-1);padding:clamp(12px,2vh,22px) clamp(12px,1.6vw,24px);display:flex;gap:clamp(12px,1.6vw,22px);align-items:baseline}
 .finding .n{font-family:var(--display);font-weight:600;font-size:clamp(17px,2.1vw,26px);color:var(--accent);flex:none;min-width:1.4em}
 .finding .t{font-family:var(--display);font-weight:600;font-size:clamp(14px,1.75vw,22px);line-height:1.3;letter-spacing:-.018em;margin:0 0 4px}
@@ -175,6 +182,84 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .vl{fill:#fff;font-family:var(--display);font-weight:600;font-size:15px}
 .vs{fill:var(--accent);font-family:var(--display);font-weight:600;font-size:13px}
 .vm{fill:#e8e8ea;font-family:var(--display);font-weight:600;font-size:14px}
+
+/* ── 애니메이션 ──────────────────────────────────────────────
+   활성 슬라이드에서만 재생한다. 넘길 때마다 다시 보인다.
+   prefers-reduced-motion 을 켠 사람에게는 전부 끈다. */
+@keyframes riseIn   { from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none} }
+@keyframes fadeIn   { from{opacity:0} to{opacity:1} }
+@keyframes growY    { from{transform:scaleY(0)}  to{transform:scaleY(1)} }
+@keyframes growX    { from{transform:scaleX(0)}  to{transform:scaleX(1)} }
+@keyframes popIn    { from{opacity:0; transform:scale(.4)} to{opacity:1; transform:scale(1)} }
+@keyframes drawLine { from{stroke-dashoffset:var(--len)} to{stroke-dashoffset:0} }
+
+.slide.on h1,
+.slide.on h2        { animation: riseIn .5s cubic-bezier(.2,.7,.3,1) both }
+.slide.on .lede     { animation: riseIn .5s cubic-bezier(.2,.7,.3,1) .08s both }
+.slide.on .punch    { animation: riseIn .55s cubic-bezier(.2,.7,.3,1) .22s both }
+.slide.on .small    { animation: fadeIn .5s ease .34s both }
+.slide.on .rule     { animation: growX .45s cubic-bezier(.2,.7,.3,1) .16s both; transform-origin:left }
+
+/* 표·카드·박스는 순서대로 */
+.slide.on .tw,
+.slide.on .stats,
+.slide.on .ladder3,
+.slide.on .findings3,
+.slide.on .peer,
+.slide.on .shot,
+.slide.on .photo    { animation: riseIn .5s cubic-bezier(.2,.7,.3,1) .12s both }
+.slide.on .note     { animation: fadeIn .5s ease .28s both }
+
+/* 표의 행은 한 줄씩 */
+.slide.on tr        { animation: fadeIn .4s ease both }
+.slide.on tr:nth-child(1){animation-delay:.16s} .slide.on tr:nth-child(2){animation-delay:.20s}
+.slide.on tr:nth-child(3){animation-delay:.24s} .slide.on tr:nth-child(4){animation-delay:.28s}
+.slide.on tr:nth-child(5){animation-delay:.32s} .slide.on tr:nth-child(6){animation-delay:.36s}
+.slide.on tr:nth-child(7){animation-delay:.40s} .slide.on tr:nth-child(n+8){animation-delay:.44s}
+
+/* 막대는 바닥에서 자라고, 가로 막대는 왼쪽에서 */
+.slide.on svg rect  { animation: growY .55s cubic-bezier(.2,.7,.3,1) .18s both; transform-origin:center bottom }
+.slide.on svg.hbar rect { animation-name: growX; transform-origin:left center }
+.slide.on svg circle{ animation: popIn .4s cubic-bezier(.2,.7,.3,1) both }
+.slide.on svg text  { animation: fadeIn .45s ease .42s both }
+.slide.on svg line  { animation: fadeIn .4s ease .1s both }
+.slide.on svg polyline { animation: fadeIn .5s ease .5s both }
+
+/* 점은 왼쪽부터 차례로 (최대 30개) */
+.slide.on svg circle:nth-of-type(1){animation-delay:0.222s}
+.slide.on svg circle:nth-of-type(2){animation-delay:0.244s}
+.slide.on svg circle:nth-of-type(3){animation-delay:0.266s}
+.slide.on svg circle:nth-of-type(4){animation-delay:0.288s}
+.slide.on svg circle:nth-of-type(5){animation-delay:0.310s}
+.slide.on svg circle:nth-of-type(6){animation-delay:0.332s}
+.slide.on svg circle:nth-of-type(7){animation-delay:0.354s}
+.slide.on svg circle:nth-of-type(8){animation-delay:0.376s}
+.slide.on svg circle:nth-of-type(9){animation-delay:0.398s}
+.slide.on svg circle:nth-of-type(10){animation-delay:0.420s}
+.slide.on svg circle:nth-of-type(11){animation-delay:0.442s}
+.slide.on svg circle:nth-of-type(12){animation-delay:0.464s}
+.slide.on svg circle:nth-of-type(13){animation-delay:0.486s}
+.slide.on svg circle:nth-of-type(14){animation-delay:0.508s}
+.slide.on svg circle:nth-of-type(15){animation-delay:0.530s}
+.slide.on svg circle:nth-of-type(16){animation-delay:0.552s}
+.slide.on svg circle:nth-of-type(17){animation-delay:0.574s}
+.slide.on svg circle:nth-of-type(18){animation-delay:0.596s}
+.slide.on svg circle:nth-of-type(19){animation-delay:0.618s}
+.slide.on svg circle:nth-of-type(20){animation-delay:0.640s}
+.slide.on svg circle:nth-of-type(21){animation-delay:0.662s}
+.slide.on svg circle:nth-of-type(22){animation-delay:0.684s}
+.slide.on svg circle:nth-of-type(23){animation-delay:0.706s}
+.slide.on svg circle:nth-of-type(24){animation-delay:0.728s}
+.slide.on svg circle:nth-of-type(25){animation-delay:0.750s}
+.slide.on svg circle:nth-of-type(26){animation-delay:0.772s}
+.slide.on svg circle:nth-of-type(27){animation-delay:0.794s}
+.slide.on svg circle:nth-of-type(28){animation-delay:0.816s}
+.slide.on svg circle:nth-of-type(29){animation-delay:0.838s}
+.slide.on svg circle:nth-of-type(30){animation-delay:0.860s}
+
+@media (prefers-reduced-motion: reduce){
+  .slide.on *, .slide.on svg * { animation: none !important }
+}
 
 /* ── 진행 표시 + 조작 안내 ────────────────────────────────── */
 .dots{position:absolute;left:var(--pad);bottom:calc(var(--pad) * .5);display:flex;gap:5px}
@@ -269,7 +354,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
       <div class="stat"><b>57,905</b><span>상품 수<br>의류·신발·가방·액세서리</span></div>
       <div class="stat"><b>448</b><span>브랜드 수<br>상품 30개 이상만</span></div>
     </div>
-    <svg viewBox="0 0 900 96" role="img" aria-label="필터 단계별 행 수. 84,661에서 57,905로 줄었다">
+    <svg class="hbar" viewBox="0 0 900 96" role="img" aria-label="필터 단계별 행 수. 84,661에서 57,905로 줄었다">
       <text class="ax" x="0" y="10">필터 단계별 상품 수</text>
       <rect x="0" y="20" width="820" height="18" fill="#3a3a3c"/><text class="ax" x="830" y="34">84,661 결합 원본</text>
       <rect x="0" y="42" width="628" height="18" fill="#4a4a4c"/><text class="ax" x="638" y="56">64,831 의류·신발·가방·액세서리</text>
@@ -350,7 +435,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
           동점이 있어 전체로는 6.09%(3,527개)가 된다.</p>
       </div>
       <div class="stack">
-        <svg viewBox="0 0 420 210" role="img" aria-label="쇼피스 3527개의 단계별 분포: 상징 58.9%, 주력 39.0%, 입문 2.2%">
+        <svg class="hbar" viewBox="0 0 420 210" role="img" aria-label="쇼피스 3527개의 단계별 분포: 상징 58.9%, 주력 39.0%, 입문 2.2%">
           <text class="ax" x="0" y="14">쇼피스 3,527개는 어디에 있나</text>
           <rect x="0" y="30" width="420" height="40" fill="#2a2a2c"/>
           <rect x="0" y="30" width="247" height="40" fill="#2997ff"/>
@@ -387,7 +472,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
   </nav>
   <div class="body">
     <h2>깎는 깊이는 같고, 깎는 빈도가 다르다</h2>
-    <svg viewBox="0 0 900 200" role="img" aria-label="할인 비율 입문 13.2%, 주력 34.3%, 상징 22.2%. 할인 깊이는 세 단계 모두 40%">
+    <svg class="hbar" viewBox="0 0 900 200" role="img" aria-label="할인 비율 입문 13.2%, 주력 34.3%, 상징 22.2%. 할인 깊이는 세 단계 모두 40%">
       <text class="ax" x="0" y="12">할인 중인 상품 비율</text>
       <g>
         <text class="ax" x="0" y="48">입문</text>
@@ -425,26 +510,59 @@ svg{display:block;width:100%;height:auto;overflow:visible}
   </nav>
   <div class="body">
     <h2>핵심 발견 3가지</h2>
-    <div class="findings">
-      <div class="finding">
+    <div class="findings3">
+      <div class="f3">
         <span class="n">1</span>
-        <div><p class="t">계단은 세 칸이고 높이는 3.09배다</p>
-        <p class="d">입문 340 → 주력 595 → 상징 1,050 USD. 칸 사이 간격이 1.75배와 1.76배로 거의 같다.</p></div>
+        <p class="t">계단은 세 칸, 높이는 3.09배</p>
+        <svg viewBox="0 0 260 110" role="img" aria-label="입문 340 주력 595 상징 1050 계단">
+          <line x1="0" y1="96" x2="260" y2="96" stroke="#3a3a3c"/>
+          <rect x="14"  y="70" width="62" height="26" fill="#4a4a4c"/>
+          <rect x="94"  y="51" width="62" height="45" fill="#6a6a6c"/>
+          <rect x="174" y="16" width="62" height="80" fill="#2997ff"/>
+          <text class="ax" x="45"  y="110" text-anchor="middle">340</text>
+          <text class="ax" x="125" y="110" text-anchor="middle">595</text>
+          <text class="vs" x="205" y="110" text-anchor="middle">1,050</text>
+        </svg>
+        <p class="d">입문 → 주력 → 상징. 칸 사이가 1.75배와 1.76배로 거의 같다.</p>
       </div>
-      <div class="finding">
+      <div class="f3">
         <span class="n">2</span>
-        <div><p class="t">비싼 것은 꼭대기, 물량은 가운데</p>
-        <p class="d">쇼피스의 58.9%가 상징 칸에 있지만, 448개 브랜드 중 339개(75.7%)는 주력 칸에 상품을 가장 많이 올려둔다.</p></div>
+        <p class="t">비싼 건 위, 물량은 가운데</p>
+        <svg class="hbar" viewBox="0 0 260 110" role="img" aria-label="쇼피스의 58.9퍼센트가 상징 칸에, 브랜드의 75.7퍼센트는 주력에 물량을 둔다">
+          <text class="ax" x="0" y="14">쇼피스 3,527개가 있는 칸</text>
+          <rect x="0" y="22" width="260" height="22" fill="#2a2a2c"/>
+          <rect x="0" y="22" width="153" height="22" fill="#2997ff"/>
+          <text class="vl" x="8" y="38" style="font-size:12px">상징 58.9%</text>
+          <text class="ax" x="0" y="72">브랜드가 물량을 가장 많이 둔 칸</text>
+          <rect x="0" y="80" width="260" height="22" fill="#2a2a2c"/>
+          <rect x="0" y="80" width="197" height="22" fill="#6a6a6c"/>
+          <text class="vl" x="8" y="96" style="font-size:12px">주력 75.7%</text>
+        </svg>
+        <p class="d">448개 브랜드 중 339개가 주력 칸에 가장 많이 깔아둔다.</p>
       </div>
-      <div class="finding">
+      <div class="f3">
         <span class="n">3</span>
-        <div><p class="t">상징 칸이 할인을 덜 하지는 않는다</p>
-        <p class="d">가장 덜 깎는 칸은 입문(13.2%)이고 주력이 34.3%로 가장 자주 깎는다. 깎는 깊이는 세 칸 모두 중앙값 40%로 같다.</p></div>
+        <p class="t">비싼 칸이 할인을 덜 하지 않는다</p>
+        <svg class="hbar" viewBox="0 0 260 110" role="img" aria-label="할인 비율 입문 13.2 주력 34.3 상징 22.2 퍼센트">
+          <text class="ax" x="0" y="26">입문</text>
+          <rect x="40" y="14" width="220" height="16" fill="#2a2a2c"/>
+          <rect x="40" y="14" width="85" height="16" fill="#4a4a4c"/>
+          <text class="vl" x="132" y="27" style="font-size:12px">13.2%</text>
+          <text class="ax" x="0" y="60">주력</text>
+          <rect x="40" y="48" width="220" height="16" fill="#2a2a2c"/>
+          <rect x="40" y="48" width="220" height="16" fill="#2997ff"/>
+          <text class="vl" x="48" y="61" style="font-size:12px">34.3%</text>
+          <text class="ax" x="0" y="94">상징</text>
+          <rect x="40" y="82" width="220" height="16" fill="#2a2a2c"/>
+          <rect x="40" y="82" width="142" height="16" fill="#6a6a6c"/>
+          <text class="vl" x="189" y="95" style="font-size:12px">22.2%</text>
+        </svg>
+        <p class="d">가장 덜 깎는 칸은 입문이다. 깎는 깊이는 세 칸 모두 40%로 같다.</p>
       </div>
     </div>
     <hr class="rule">
     <p class="punch">가격표가 보여주는 것은 <em>배치</em>지<br>팔림새가 아니다</p>
-    <p class="small"><span class="tag">관측</span> 세 발견 모두 2023-11-17 하루치 상품 목록에서 나온 것이다.</p>
+    <p class="small"><span class="tag">관측</span> 세 발견 모두 2023-11-17 하루치 상품 목록에서 나왔다</p>
   </div>
   <div class="dots"></div><div class="pageno">7</div>
 </section>
@@ -545,53 +663,36 @@ svg{display:block;width:100%;height:auto;overflow:visible}
   </nav>
   <div class="body">
     <h2>설계 ③ — 무엇을 몇 개 만들 것인가</h2>
-    <p class="lede">첫 컬렉션 <b style="color:#fff;font-weight:600">30벌.</b> 7개 브랜드의 구성비
-      <b style="color:#fff;font-weight:600">25 : 44 : 31</b>을 적용해 입문 8 · 주력 13 · 상징 9벌.
-      가격은 전부 그 7개의 품목별 중앙값입니다.</p>
+    <p class="lede">첫 컬렉션 <b style="color:#fff;font-weight:600">30벌.</b>
+      7개 브랜드의 구성비 <b style="color:#fff;font-weight:600">25 : 44 : 31</b>을 적용해
+      입문 8 · 주력 13 · 상징 9벌. 가격은 전부 그 7개의 품목별 중앙값입니다.</p>
+    <svg viewBox="0 0 900 150" role="img" aria-label="라인업 30벌을 정가순으로 찍은 점 그래프. 입문은 왼쪽에, 상징 쇼피스 두 벌은 오른쪽 끝에 떨어져 있다"><text class="ax" x="0" y="12">라인업 30벌을 정가순으로 (USD)</text><line x1="44" y1="128" x2="864" y2="128" stroke="#3a3a3c"/><text class="ax" x="44" y="142" text-anchor="middle">0</text><text class="ax" x="249" y="142" text-anchor="middle">700</text><text class="ax" x="454" y="142" text-anchor="middle">1,400</text><text class="ax" x="659" y="142" text-anchor="middle">2,100</text><text class="ax" x="864" y="142" text-anchor="middle">2,800</text><line x1="249" y1="30" x2="249" y2="128" stroke="#2a2a2c"/><line x1="454" y1="30" x2="454" y2="128" stroke="#2a2a2c"/><line x1="659" y1="30" x2="659" y2="128" stroke="#2a2a2c"/><text class="ax" x="0" y="48">입문</text><text class="ax" x="0" y="80">주력</text><text class="vs" x="0" y="112">상징</text><circle cx="718" cy="108" r="5.5" fill="#2997ff" opacity=".92"/><circle cx="835" cy="108" r="5.5" fill="#2997ff" opacity=".92"/><circle cx="451" cy="108" r="5.5" fill="#2997ff" opacity=".92"/><circle cx="451" cy="110" r="5.5" fill="#2997ff" opacity=".92"/><circle cx="442" cy="108" r="5.5" fill="#2997ff" opacity=".92"/><circle cx="306" cy="108" r="5.5" fill="#2997ff" opacity=".92"/><circle cx="306" cy="110" r="5.5" fill="#2997ff" opacity=".92"/><circle cx="223" cy="108" r="5.5" fill="#2997ff" opacity=".92"/><circle cx="223" cy="110" r="5.5" fill="#2997ff" opacity=".92"/><circle cx="290" cy="76" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="290" cy="78" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="290" cy="80" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="266" cy="76" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="266" cy="78" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="266" cy="80" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="258" cy="76" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="258" cy="78" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="217" cy="76" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="217" cy="78" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="215" cy="76" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="215" cy="78" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="424" cy="76" r="5.5" fill="#9a9a9c" opacity=".92"/><circle cx="149" cy="44" r="5.5" fill="#6a6a6c" opacity=".92"/><circle cx="141" cy="44" r="5.5" fill="#6a6a6c" opacity=".92"/><circle cx="130" cy="44" r="5.5" fill="#6a6a6c" opacity=".92"/><circle cx="130" cy="46" r="5.5" fill="#6a6a6c" opacity=".92"/><circle cx="126" cy="44" r="5.5" fill="#6a6a6c" opacity=".92"/><circle cx="122" cy="44" r="5.5" fill="#6a6a6c" opacity=".92"/><circle cx="88" cy="44" r="5.5" fill="#6a6a6c" opacity=".92"/><circle cx="88" cy="46" r="5.5" fill="#6a6a6c" opacity=".92"/><text class="vl" x="718" y="94" text-anchor="middle" style="font-size:11px">쇼피스</text><text class="vl" x="835" y="94" text-anchor="middle" style="font-size:11px">쇼피스</text></svg>
     <div class="cols">
       <div class="stack">
         <div class="tw"><table>
-          <tr><th>상징 · 9벌</th><th>수</th><th>정가</th><th>7개 브랜드 중앙값</th></tr>
-          <tr class="lead"><td>오버사이즈 울 코트 <span class="src">쇼피스</span></td><td>1</td><td class="hi">2,300</td><td>상위 5% 기준 2,286</td></tr>
-          <tr class="lead"><td>레더 블루종 <span class="src">쇼피스</span></td><td>1</td><td class="hi">2,700</td><td>아우터 상위 10% 2,700</td></tr>
-          <tr><td>테일러드 재킷</td><td>2</td><td>1,390</td><td>재킷 1,390</td></tr>
-          <tr><td>레더 토트백</td><td>1</td><td>1,360</td><td>가방 1,360</td></tr>
-          <tr><td>레더 부츠</td><td>2</td><td>895</td><td>부츠 895</td></tr>
-          <tr><td>로우탑 스니커즈</td><td>2</td><td>610</td><td>스니커즈 610</td></tr>
-          <tr><th>주력 · 13벌</th><th>수</th><th>정가</th><th>7개 브랜드 중앙값</th></tr>
-          <tr><td>실크 드레스</td><td>1</td><td>1,298</td><td>드레스 1,297.5</td></tr>
-          <tr><td>울 니트</td><td>3</td><td>840</td><td>니트웨어 840</td></tr>
-          <tr><td>와이드 트라우저</td><td>3</td><td>758</td><td>트라우저 757.5</td></tr>
-          <tr><td>스웨트셔츠</td><td>2</td><td>730</td><td>스웨트 730</td></tr>
-          <tr><td>데님</td><td>2</td><td>590</td><td>진 590</td></tr>
-          <tr><td>코튼 셔츠</td><td>2</td><td>585</td><td>캐주얼 셔츠 585</td></tr>
+          <tr><th>칸</th><th>벌수</th><th>가격대</th><th>금액 소계</th><th>금액 비중</th></tr>
+          <tr><td>입문</td><td>8</td><td>150 ~ 360</td><td>2,125</td><td>8.8%</td></tr>
+          <tr><td>주력</td><td>13</td><td>585 ~ 1,298</td><td>9,902</td><td>41.0%</td></tr>
+          <tr class="lead"><td>상징</td><td>9</td><td>610 ~ 2,700</td><td class="hi">12,150</td><td class="hi">50.3%</td></tr>
         </table></div>
+        <p class="note"><b style="color:#fff;font-size:13px">벌수는 30%인데 금액은 절반이다.</b>
+          상징 칸은 9벌(30%)인데 정가 합계의 <b style="color:#ccc">50.3%</b>를 차지한다.
+          그중 <b style="color:#ccc">쇼피스 2벌만으로 20.7%</b>다 — 점 그래프에서 오른쪽 끝에 떨어져 있는 둘이다.</p>
       </div>
-      <div class="stack">
-        <div class="tw"><table>
-          <tr><th>입문 · 8벌</th><th>수</th><th>정가</th><th>7개 브랜드 중앙값</th></tr>
-          <tr><td>레더 벨트</td><td>1</td><td>360</td><td>벨트 360</td></tr>
-          <tr><td>선글라스</td><td>1</td><td>330</td><td>선글라스 330</td></tr>
-          <tr><td>코튼 티셔츠</td><td>2</td><td>295</td><td>티셔츠 295</td></tr>
-          <tr><td>비니</td><td>1</td><td>280</td><td>모자 280</td></tr>
-          <tr><td>울 스카프</td><td>1</td><td>265</td><td>스카프 265</td></tr>
-          <tr><td>립 삭스</td><td>2</td><td>150</td><td>양말 150</td></tr>
-        </table></div>
-        <div class="shot">
-          <div class="photo pair">
-            <img src="images/11_showpiece.jpg" alt="금속 행거에 차콜 울 롱코트와 검정 레더 블루종이 나란히 걸려 있다">
-          </div>
-          <p class="note"><b style="color:#fff;font-size:13px">쇼피스 2벌</b><br>
-            30벌 중 <b style="color:#ccc">2벌(6.7%)</b>인데
-            정가 합계 24,177 USD의 <b style="color:#ccc">20.7%</b>를 차지한다.<br><br>
-            시장에서 쇼피스가 전체의 6.09%였으니, 같은 자리다.</p>
+      <div class="shot">
+        <div class="photo pair">
+          <img src="images/11_showpiece.jpg" alt="금속 행거에 차콜 울 롱코트와 검정 레더 블루종이 나란히 걸려 있다">
         </div>
+        <p class="note"><b style="color:#fff;font-size:13px">쇼피스 2벌</b><br>
+          울 코트 <b style="color:#ccc">2,300</b> · 레더 블루종 <b style="color:#ccc">2,700</b> USD<br><br>
+          30벌 중 2벌이니 <b style="color:#ccc">6.7%</b>.
+          시장에서 쇼피스가 전체의 6.09%였으니 같은 자리다.</p>
       </div>
     </div>
     <hr class="rule">
-    <p class="punch">30벌 · 정가 합계 <em>24,177 USD</em> ·<br>쇼피스 <em>2벌</em>이 금액의 <em>20.7%</em></p>
-    <p class="small"><span class="tag">관측</span> 모든 가격은 동급군 7개 브랜드의 품목별 정가 중앙값 ·
-      <code>07e_peer_item_prices.csv</code> · <code>07f_lineup.csv</code></p>
+    <p class="punch">상징 칸은 벌수로 <em>30%</em>인데<br>금액으로는 <em>50.3%</em>다</p>
+    <p class="small"><span class="tag">관측</span> 30벌 정가 합계 24,177 USD · 모든 가격은 동급군 7개의 품목별 중앙값 ·
+      <code>07f_lineup.csv</code></p>
   </div>
   <div class="dots"></div><div class="pageno">10</div>
 </section>
