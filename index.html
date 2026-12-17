@@ -131,6 +131,7 @@ tr.lead td{font-weight:600}
 .limit p{margin:0;font-size:clamp(11px,1.02vw,13px);line-height:1.55;color:var(--body-muted);font-weight:300}
 .limit .no{color:var(--accent);font-weight:600}
 .photo.stim{aspect-ratio:1.18;max-width:430px;margin:0 auto;flex:none}
+.photo.sq{aspect-ratio:1/1}
 .slide.dense .photo.stim{aspect-ratio:1.18;max-width:430px;margin:0 auto;flex:none;min-height:0}
 
 /* 설계 섹션 */
@@ -225,8 +226,8 @@ svg{display:block;width:100%;height:auto;overflow:visible}
         <p class="punch">이 데이터에서 가장 비싼 옷은 <em>21,900 USD</em></p>
         <p class="small">CELINE HOMME · Leopard-Print Goat Hair Coat · 정가 기준 · <span class="tag">관측</span></p>
       </div>
-      <div class="photo">
-        <img src="images/01_hook.jpg" alt="빈 스튜디오에 선 인물이 어깨가 넓은 차콜 울 롱코트를 입고 있다">
+      <div class="photo sq">
+        <img src="images/01_hook.jpg" alt="빈 런웨이에서 거대한 오간자 케이프가 공중에 펼쳐진 꾸뛰르 드레스를 입은 인물">
       </div>
     </div>
   </div>
@@ -621,57 +622,51 @@ svg{display:block;width:100%;height:auto;overflow:visible}
     <span class="right">12 / 14</span>
   </nav>
   <div class="body">
-    <h2>효과가 있다면, 1.5구간보다 작다</h2>
+    <h2>단서를 더하자, 올라간 게 아니라 흩어졌습니다</h2>
     <div class="cols">
       <div class="stack">
-        <svg viewBox="0 0 440 226" role="img" aria-label="구간별 응답 분포. A군은 3구간에 몰려 있고 B군은 4·5구간까지 퍼져 있다">
-          <text class="ax" x="0" y="12">구간별 응답 수 (■ A 재킷 단독 · ■ B 코트가 옆에)</text>
-          <!-- 2구간 -->
-          <text class="ax" x="0" y="48">2구간</text>
-          <rect x="52" y="34" width="34" height="16" fill="#5a5a5c"/><text class="ax" x="92" y="47">1</text>
-          <rect x="52" y="52" width="34" height="16" fill="#2997ff"/><text class="ax" x="92" y="65">1</text>
-          <!-- 3구간 -->
-          <text class="ax" x="0" y="104">3구간</text>
-          <rect x="52" y="90" width="170" height="16" fill="#5a5a5c"/><text class="vl" x="228" y="104">5</text>
-          <rect x="52" y="108" width="68" height="16" fill="#2997ff"/><text class="ax" x="126" y="121">2</text>
-          <!-- 4구간 -->
-          <text class="ax" x="0" y="152">4구간</text>
-          <rect x="52" y="138" width="68" height="16" fill="#5a5a5c"/><text class="ax" x="126" y="151">2</text>
-          <rect x="52" y="156" width="68" height="16" fill="#2997ff"/><text class="ax" x="126" y="169">2</text>
-          <!-- 5구간 -->
-          <text class="ax" x="0" y="196">5구간</text>
-          <rect x="52" y="182" width="2" height="16" fill="#5a5a5c"/><text class="ax" x="60" y="195">0</text>
-          <rect x="52" y="200" width="34" height="16" fill="#2997ff"/><text class="vs" x="92" y="213">1</text>
+        <svg viewBox="0 0 440 150" role="img" aria-label="1차 실험 22명의 추정가 분포. A군은 좁게 모여 있고 B군은 양쪽 끝으로 벌어져 있다">
+          <text class="ax" x="0" y="12">1차 · 22명의 추정가 (원)</text>
+          <line x1="60" y1="130" x2="422" y2="130" stroke="#3a3a3c"/>
+          <g class="ax">
+            <text x="60" y="144" text-anchor="middle">0</text>
+            <text x="241" y="144" text-anchor="middle">8만</text>
+            <text x="422" y="144" text-anchor="middle">16만</text>
+          </g>
+          <text class="ax" x="0" y="60">A</text>
+          <line x1="147" y1="56" x2="264" y2="56" stroke="#5a5a5c" stroke-width="2"/>
+          <circle cx="147" cy="56" r="5" fill="#8a8a8c" opacity=".9"/><circle cx="166" cy="56" r="5" fill="#8a8a8c" opacity=".9"/><circle cx="171" cy="56" r="5" fill="#8a8a8c" opacity=".9"/><circle cx="171" cy="56" r="5" fill="#8a8a8c" opacity=".9"/><circle cx="173" cy="56" r="5" fill="#8a8a8c" opacity=".9"/><circle cx="191" cy="56" r="5" fill="#8a8a8c" opacity=".9"/><circle cx="193" cy="56" r="5" fill="#8a8a8c" opacity=".9"/><circle cx="193" cy="56" r="5" fill="#8a8a8c" opacity=".9"/><circle cx="241" cy="56" r="5" fill="#8a8a8c" opacity=".9"/><circle cx="241" cy="56" r="5" fill="#8a8a8c" opacity=".9"/><circle cx="264" cy="56" r="5" fill="#8a8a8c" opacity=".9"/>
+          <text class="ax" x="0" y="108">B</text>
+          <line x1="92" y1="104" x2="420" y2="104" stroke="#1d5f9c" stroke-width="2"/>
+          <circle cx="92" cy="104" r="5" fill="#2997ff" opacity=".9"/><circle cx="94" cy="104" r="5" fill="#2997ff" opacity=".9"/><circle cx="146" cy="104" r="5" fill="#2997ff" opacity=".9"/><circle cx="173" cy="104" r="5" fill="#2997ff" opacity=".9"/><circle cx="191" cy="104" r="5" fill="#2997ff" opacity=".9"/><circle cx="193" cy="104" r="5" fill="#2997ff" opacity=".9"/><circle cx="218" cy="104" r="5" fill="#2997ff" opacity=".9"/><circle cx="241" cy="104" r="5" fill="#2997ff" opacity=".9"/><circle cx="264" cy="104" r="5" fill="#2997ff" opacity=".9"/><circle cx="352" cy="104" r="5" fill="#2997ff" opacity=".9"/><circle cx="420" cy="104" r="5" fill="#2997ff" opacity=".9"/>
         </svg>
-        <p class="note"><b style="color:#fff;font-size:13px">바닥은 그대로, 천장이 올라갔다.</b>
-          두 집단 모두 최저는 2구간인데 최고는 A 4구간 · B <b style="color:#ccc">5구간</b>이다.
-          4구간 이상이 A 25% → B 50% (피셔 p=0.580).</p>
+        <p class="note"><b style="color:#fff;font-size:13px">가운데는 거의 그대로, 가장자리가 벌어졌다.</b>
+          중앙값은 58,000 → 59,000원으로 <b style="color:#ccc">1,000원</b> 움직였을 뿐인데,
+          B군에만 14,000원과 159,000원이 나타났다 — A군에는 38,250~90,000원밖에 없었다.</p>
       </div>
       <div class="stack">
         <div class="tw"><table>
-          <tr><th>이 실험이 알아낸 것</th><th>값</th></tr>
-          <tr class="lead"><td>효과의 상한</td><td class="hi">+1.50구간</td></tr>
-          <tr class="lead"><td>효과의 하한</td><td class="hi">−0.75구간</td></tr>
-          <tr><td>점추정 (B − A)</td><td>+0.38구간</td></tr>
-          <tr><td>이 설계의 해상도</td><td>1.4구간</td></tr>
+          <tr><th>퍼짐</th><th>중앙값 A→B</th><th>범위(최대/최소)</th><th>분산비</th></tr>
+          <tr class="lead"><td>1차 · 배경 톤</td><td>58,000 → 59,000원</td><td class="hi">2.4배 → 11.4배</td><td class="hi">7.34</td></tr>
+          <tr class="lead"><td>2차 · 쇼피스 앵커</td><td>3 → 3.5구간</td><td class="hi">2.0배 → 2.5배</td><td class="hi">2.68</td></tr>
         </table></div>
-        <p class="note">신뢰구간은 <b style="color:#ccc">배제한 것</b>도 말해준다 —
-          "코트를 옆에 두면 가격을 두 배로 본다" 같은 주장은 이 데이터와 모순된다.
-          응답이 몰린 2~5구간에서 한 구간은 5만~10만원 폭이다.</p>
+        <p class="note"><b style="color:#fff;font-size:13px">두 실험이 같은 방향을 가리킨다.</b>
+          서로 다른 단서(배경 톤 · 이웃 상품)인데 둘 다 B군이 더 흩어졌다.
+          다만 각각은 유의하지 않다 — Levene p=0.058 · p=0.127.
+          <b style="color:#ccc">방향이 두 번 일치했다</b>는 것까지가 이 데이터가 말하는 전부다.</p>
         <div class="tw"><table>
-          <tr><th>두 실험의 방향</th><th>n</th><th>r</th></tr>
-          <tr><td>1차 · 배경 톤</td><td>22</td><td>+0.083</td></tr>
-          <tr><td>2차 · 쇼피스 앵커</td><td>14</td><td>+0.229</td></tr>
-          <tr class="lead"><td>통합 (메타분석)</td><td class="hi">36</td><td class="hi">+0.137</td></tr>
+          <tr><th>평균 차이로 보면</th><th>값</th></tr>
+          <tr><td>2차 점추정 (B − A)</td><td>+0.38구간</td></tr>
+          <tr><td>95% 신뢰구간</td><td>−0.75 ~ +1.50</td></tr>
+          <tr><td>통합 36명 · r</td><td>+0.137</td></tr>
         </table></div>
-        <p class="note">두 번 다 <b style="color:#ccc">같은 방향(+)</b>이고 서로 어긋나지 않는다(Q=0.16, p=0.691).
-          다만 둘 다 우연히 +일 확률이 25%라 방향만으로는 근거가 약하다.</p>
+        <p class="note">평균만 보면 "거의 안 움직였다"로 끝난다. 퍼짐을 봐야 보이는 것이 있다.</p>
       </div>
     </div>
     <hr class="rule">
-    <p class="punch">효과의 범위를 <em>−0.75 ~ +1.50구간</em>으로 좁혔다 —<br>더 좁히려면 <em>410명</em>이 필요하다</p>
-    <p class="small"><span class="tag">실험</span> <code>08_anchor.ipynb</code> · <code>08_meta.csv</code> ·
-      Mann-Whitney p=0.485 · 순열검정 p=0.578 · 배정 균형 p=0.791 · 수집 마감 2026-12-17 19:00 KST</p>
+    <p class="punch">중앙값은 <em>1,000원</em> 움직였는데<br>범위는 <em>2.4배 → 11.4배</em>로 벌어졌다</p>
+    <p class="small"><span class="tag">실험</span> 36명 · <code>08_anchor.ipynb</code> · <code>08_spread.csv</code> ·
+      단서는 가격을 올리기보다 <b style="color:#ccc">합의를 흩뜨린다</b> — 두 실험이 같은 방향을 가리킨 결과다</p>
   </div>
   <div class="dots"></div><div class="pageno">12</div>
 </section>
