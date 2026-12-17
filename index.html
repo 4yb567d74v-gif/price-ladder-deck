@@ -162,6 +162,17 @@ td .src{margin-left:0}
 .rung em{font-style:normal;font-size:10px;color:#8a8a8c;display:block;line-height:1.45}
 .note{font-size:clamp(10px,1vw,12px);color:var(--ink-muted-48);line-height:1.5;margin:0}
 
+/* 이 발표가 묻는 세 가지 — 2번에 펼치고 4·5·6번에 꼬리표로 단다 */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#3a3a3c;border:1px solid #3a3a3c}
+.q{background:var(--tile-1);padding:clamp(8px,1.4vh,13px) clamp(9px,1.1vw,14px)}
+.q i{font-style:normal;display:block;font-family:var(--display);font-weight:600;
+  font-size:12px;color:var(--accent);margin-bottom:3px}
+.q b{display:block;font-size:clamp(11px,1.15vw,14px);font-weight:600;line-height:1.35}
+.q span{display:block;font-size:10px;color:var(--ink-muted-48);margin-top:4px}
+.qtag{display:inline-block;align-self:flex-start;font-family:var(--display);font-weight:600;
+  font-size:clamp(10px,1vw,12px);color:var(--accent);
+  border:1px solid rgba(41,151,255,.45);border-radius:999px;padding:2px 9px;margin:0}
+
 /* 세 칸 제품 예시 (가상 브랜드 설계안) */
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,.9vw,12px);min-width:0}
 .trio figure{margin:0;min-width:0}
@@ -387,14 +398,18 @@ svg{display:block;width:100%;height:auto;overflow:visible}
       <div class="stack">
         <h2>아무도 안 살 것 같은 옷을<br>브랜드는 왜 계속 만들까?</h2>
         <p class="lede">팔림새를 물어보려면 판매 기록이 있어야 한다. 그건 없다.
-          대신 <b style="color:#fff;font-weight:600">값이 매겨진 상품이 어떻게 배치돼 있는지</b>는 볼 수 있다.
-          가격표만으로 답할 수 있는 질문으로 바꿔본다.</p>
+          대신 <b style="color:#fff;font-weight:600">값이 매겨진 상품이 어떻게 배치돼 있는지</b>는 볼 수 있다.</p>
       </div>
       <div class="photo cap"><img src="images/02_tag.jpg" alt="차콜 니트 위에 아무 글자도 없는 빈 종이 가격표가 끈에 매달려 있다"></div>
     </div>
+    <div class="qs">
+      <div class="q"><i>질문 ①</i><b>칸은 얼마나<br>벌어져 있나?</b><span>→ 4번에서 답한다</span></div>
+      <div class="q"><i>질문 ②</i><b>비싼 건 어디 있고<br>물량은 어디 있나?</b><span>→ 5번에서 답한다</span></div>
+      <div class="q"><i>질문 ③</i><b>비싼 칸은<br>할인을 덜 하나?</b><span>→ 6번에서 답한다</span></div>
+    </div>
     <hr class="rule">
-    <p class="punch">상품 <em>57,905</em>개의 가격표로<br>답할 수 있는 질문만 남긴다</p>
-    <p class="small">바꾼 질문 — “브랜드는 어느 가격대에 몇 개의 상품을 올려두는가?” <span class="tag">관측</span></p>
+    <p class="punch">가격표 <em>57,905</em>장에 묻는다 —<br>어느 칸에 몇 개를 올려두는가?</p>
+    <p class="small">판매량·매출은 묻지 않는다. 이 데이터에 없다 · 세 질문의 답은 7번에 모은다 <span class="tag">관측</span></p>
   </div>
   <div class="dots"></div><div class="pageno">2</div>
 </section>
@@ -441,6 +456,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
     <span class="right">04 / 13</span>
   </nav>
   <div class="body">
+    <p class="qtag">질문 ① 칸은 얼마나 벌어져 있나?</p>
     <h2>가격은 세 칸의 계단으로 놓여 있다</h2>
     <svg viewBox="0 0 900 310" role="img" aria-label="입문 340, 주력 595, 상징 1050 USD의 계단 그래프">
       <line x1="60" y1="270" x2="880" y2="270" stroke="#3a3a3c"/>
@@ -490,6 +506,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
   <div class="body">
     <div class="cols">
       <div class="stack">
+        <p class="qtag">질문 ② 비싼 건 어디 있고 물량은 어디 있나?</p>
         <h2>비싼 것은 꼭대기에,<br>물량은 가운데에</h2>
         <div class="tw"><table>
           <tr><th>단계</th><th>상품 수</th><th>비중</th><th>쇼피스</th></tr>
@@ -537,6 +554,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
     <span class="right">06 / 13</span>
   </nav>
   <div class="body">
+    <p class="qtag">질문 ③ 비싼 칸은 할인을 덜 하나?</p>
     <h2>깎는 깊이는 같고, 깎는 빈도가 다르다</h2>
     <svg class="hbar" viewBox="0 0 900 200" role="img" aria-label="할인 비율 입문 13.2%, 주력 34.3%, 상징 22.2%. 할인 깊이는 세 단계 모두 40%">
       <text class="ax" x="0" y="12">할인 중인 상품 비율</text>
@@ -575,7 +593,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
     <span class="right">07 / 13</span>
   </nav>
   <div class="body">
-    <h2>핵심 발견 3가지</h2>
+    <h2>세 질문, 세 개의 답</h2>
     <div class="findings3">
       <div class="f3">
         <span class="n">1</span>
