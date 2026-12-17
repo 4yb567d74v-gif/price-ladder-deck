@@ -621,38 +621,57 @@ svg{display:block;width:100%;height:auto;overflow:visible}
     <span class="right">12 / 14</span>
   </nav>
   <div class="body">
-    <h2>두 번 실험했고, 합쳐도 판단 보류였습니다</h2>
+    <h2>효과가 있다면, 1.5구간보다 작다</h2>
     <div class="cols">
       <div class="stack">
-        <div class="tw"><table>
-          <tr><th>2차 · 쇼피스 앵커</th><th>n</th><th>중앙 구간</th></tr>
-          <tr><td>A — 재킷 단독</td><td>8</td><td>3구간 (10~15만원)</td></tr>
-          <tr><td>B — 코트가 옆에</td><td>6</td><td>4구간 (15~20만원)</td></tr>
-          <tr class="lead"><td>차이 (B − A)</td><td>14</td><td class="hi">+0.5구간</td></tr>
-          <tr class="lead"><td>95% 신뢰구간</td><td>—</td><td class="hi">−0.75 ~ +1.50</td></tr>
-        </table></div>
-        <p class="note">방향은 가설대로다 — 코트가 옆에 있던 B군이 반 구간 높게 봤다.
-          Mann-Whitney p=0.485 · 순열검정 p=0.578 · 배정 균형 p=0.791.
-          <b style="color:#ccc">신뢰구간이 0을 지난다.</b> <span class="src">근거 08</span></p>
+        <svg viewBox="0 0 440 226" role="img" aria-label="구간별 응답 분포. A군은 3구간에 몰려 있고 B군은 4·5구간까지 퍼져 있다">
+          <text class="ax" x="0" y="12">구간별 응답 수 (■ A 재킷 단독 · ■ B 코트가 옆에)</text>
+          <!-- 2구간 -->
+          <text class="ax" x="0" y="48">2구간</text>
+          <rect x="52" y="34" width="34" height="16" fill="#5a5a5c"/><text class="ax" x="92" y="47">1</text>
+          <rect x="52" y="52" width="34" height="16" fill="#2997ff"/><text class="ax" x="92" y="65">1</text>
+          <!-- 3구간 -->
+          <text class="ax" x="0" y="104">3구간</text>
+          <rect x="52" y="90" width="170" height="16" fill="#5a5a5c"/><text class="vl" x="228" y="104">5</text>
+          <rect x="52" y="108" width="68" height="16" fill="#2997ff"/><text class="ax" x="126" y="121">2</text>
+          <!-- 4구간 -->
+          <text class="ax" x="0" y="152">4구간</text>
+          <rect x="52" y="138" width="68" height="16" fill="#5a5a5c"/><text class="ax" x="126" y="151">2</text>
+          <rect x="52" y="156" width="68" height="16" fill="#2997ff"/><text class="ax" x="126" y="169">2</text>
+          <!-- 5구간 -->
+          <text class="ax" x="0" y="196">5구간</text>
+          <rect x="52" y="182" width="2" height="16" fill="#5a5a5c"/><text class="ax" x="60" y="195">0</text>
+          <rect x="52" y="200" width="34" height="16" fill="#2997ff"/><text class="vs" x="92" y="213">1</text>
+        </svg>
+        <p class="note"><b style="color:#fff;font-size:13px">바닥은 그대로, 천장이 올라갔다.</b>
+          두 집단 모두 최저는 2구간인데 최고는 A 4구간 · B <b style="color:#ccc">5구간</b>이다.
+          4구간 이상이 A 25% → B 50% (피셔 p=0.580).</p>
       </div>
       <div class="stack">
         <div class="tw"><table>
-          <tr><th>두 실험을 합치면</th><th>n</th><th>효과크기 r</th><th>p</th></tr>
-          <tr><td>1차 · 배경 톤</td><td>22</td><td>+0.083</td><td>0.767</td></tr>
-          <tr><td>2차 · 쇼피스 앵커</td><td>14</td><td>+0.229</td><td>0.485</td></tr>
-          <tr class="lead"><td>통합 (메타분석)</td><td class="hi">36</td><td class="hi">+0.137</td><td>0.450</td></tr>
-          <tr class="lead"><td>95% 신뢰구간</td><td>—</td><td class="hi" colspan="2">−0.216 ~ +0.459</td></tr>
+          <tr><th>이 실험이 알아낸 것</th><th>값</th></tr>
+          <tr class="lead"><td>효과의 상한</td><td class="hi">+1.50구간</td></tr>
+          <tr class="lead"><td>효과의 하한</td><td class="hi">−0.75구간</td></tr>
+          <tr><td>점추정 (B − A)</td><td>+0.38구간</td></tr>
+          <tr><td>이 설계의 해상도</td><td>1.4구간</td></tr>
         </table></div>
-        <p class="note"><b style="color:#fff;font-size:13px">원자료는 합치지 않았다.</b>
-          1차는 원 단위(58,000원), 2차는 구간 번호(3구간) — 평균을 낼 수 없다.
-          효과크기를 표준화해 가중평균했다(Fisher z · n−3).
-          이질성 <b style="color:#ccc">Q=0.16, p=0.691</b> 로 두 실험이 서로 어긋나지 않는다.</p>
+        <p class="note">신뢰구간은 <b style="color:#ccc">배제한 것</b>도 말해준다 —
+          "코트를 옆에 두면 가격을 두 배로 본다" 같은 주장은 이 데이터와 모순된다.
+          응답이 몰린 2~5구간에서 한 구간은 5만~10만원 폭이다.</p>
+        <div class="tw"><table>
+          <tr><th>두 실험의 방향</th><th>n</th><th>r</th></tr>
+          <tr><td>1차 · 배경 톤</td><td>22</td><td>+0.083</td></tr>
+          <tr><td>2차 · 쇼피스 앵커</td><td>14</td><td>+0.229</td></tr>
+          <tr class="lead"><td>통합 (메타분석)</td><td class="hi">36</td><td class="hi">+0.137</td></tr>
+        </table></div>
+        <p class="note">두 번 다 <b style="color:#ccc">같은 방향(+)</b>이고 서로 어긋나지 않는다(Q=0.16, p=0.691).
+          다만 둘 다 우연히 +일 확률이 25%라 방향만으로는 근거가 약하다.</p>
       </div>
     </div>
     <hr class="rule">
-    <p class="punch">참여자 <em>36명</em>을 합쳐도 신뢰구간이 0을 지난다 —<br>확정하려면 <em>410명</em>이 필요하다</p>
+    <p class="punch">효과의 범위를 <em>−0.75 ~ +1.50구간</em>으로 좁혔다 —<br>더 좁히려면 <em>410명</em>이 필요하다</p>
     <p class="small"><span class="tag">실험</span> <code>08_anchor.ipynb</code> · <code>08_meta.csv</code> ·
-      수집 마감 2026-12-17 19:00 KST (컷오프를 코드에 고정) · 자극 쌍은 한 원본 파생, 재킷 픽셀 차 0</p>
+      Mann-Whitney p=0.485 · 순열검정 p=0.578 · 배정 균형 p=0.791 · 수집 마감 2026-12-17 19:00 KST</p>
   </div>
   <div class="dots"></div><div class="pageno">12</div>
 </section>
@@ -675,9 +694,9 @@ svg{display:block;width:100%;height:auto;overflow:visible}
       <div class="limit"><b><span class="no">관측</span> 브랜드가 아니라 편집숍</b>
         <p>무엇을 올릴지는 편집숍이 정한다. 339개 브랜드가 주력에 깔았다는 건
           <b style="color:#ccc">그곳의 구색</b>이지 브랜드의 기획이 아니다.</p></div>
-      <div class="limit"><b><span class="no">실험</span> 36명으로는 부족하다</b>
-        <p>두 실험 모두 CI가 0을 지난다. 통합 추정치를 확정하려면
-          <b style="color:#ccc">410명</b>이 필요하다 — 374명이 모자란다.</p></div>
+      <div class="limit"><b><span class="no">실험</span> 해상도가 1.4구간이다</b>
+        <p>집단당 6명으로는 <b style="color:#ccc">1.4구간 이상</b> 움직이는 큰 효과만 잡힌다.
+          관측된 +0.38구간은 이 자로 재기엔 작다 — 자가 거친 것이지 효과가 없는 게 아니다.</p></div>
       <div class="limit"><b><span class="no">실험</span> 일반화 범위</b>
         <p>이 재킷 한 벌, 이 코트 하나, 이 참여자들에 한정된다. 다른 상품에서도 같을지는 모른다.</p></div>
       <div class="limit"><b><span class="no">해석</span> 단계 이름은 내가 붙였다</b>
@@ -685,8 +704,8 @@ svg{display:block;width:100%;height:auto;overflow:visible}
           누가 무엇을 먼저 사는지는 데이터에 없다.</p></div>
     </div>
     <hr class="rule">
-    <p class="punch">관측은 <em>57,905개</em>로 배치를 보여줬고<br>실험은 <em>36명</em>으로 아직 아무것도 확정 못 했다</p>
-    <p class="small">둘의 비대칭이 이 발표의 요점이다 — 상관은 싸고, 인과는 비싸다.
+    <p class="punch">관측 <em>57,905개</em>는 배치를 보여줬고<br>실험 <em>36명</em>은 효과의 범위를 좁혔다</p>
+    <p class="small">둘의 비대칭이 이 발표의 요점이다 — 상관은 5만 개로 보이고, 인과는 한 칸씩 좁혀야 한다.
       <span class="tag">관측</span> <span class="tag">실험</span></p>
   </div>
   <div class="dots"></div><div class="pageno">13</div>
@@ -701,11 +720,11 @@ svg{display:block;width:100%;height:auto;overflow:visible}
   <div class="body">
     <h1>이제 이 옷이<br>왜 존재하는지<br>아시겠죠?</h1>
     <hr class="rule">
-    <p class="punch">관측 <em>57,905</em>개는 <em>3.09배</em>를 보여줬고<br>실험 <em>36명</em>은 아무것도 확정 못 했다</p>
-    <p class="lede">가격표가 보여준 건 <b style="color:#fff;font-weight:600">배치</b>까지입니다 —
-      비싼 옷이 맨 윗칸에 모여 있다는 것. 그 옷이 <b style="color:#fff;font-weight:600">무엇을 하는지</b>를
-      물으려면 한 변수만 바꿔 실험해야 했고, 두 번 해도 답이 안 나왔습니다.
-      <b style="color:#fff;font-weight:600">상관은 5만 7천 개로 보이고, 인과는 410명이 필요합니다.</b></p>
+    <p class="punch">관측은 <em>3.09배</em>라고 답했고<br>실험은 <em>−0.75 ~ +1.50</em> 사이라고 답했다</p>
+    <p class="lede">관측은 숫자 하나를 바로 내놓습니다. 실험은 <b style="color:#fff;font-weight:600">범위</b>를 내놓고,
+      사람을 더 넣을수록 그 범위가 좁아집니다. 36명으로 좁힌 폭이 2.25구간이고,
+      <b style="color:#fff;font-weight:600">0까지 밀어내려면 410명이 필요합니다.</b>
+      이 옷이 왜 존재하는지는 — 아직 범위 안에 있습니다.</p>
     <p class="small">관측 <code>clean.csv</code> · <code>06_ladder</code> · <code>07_brand_design</code> ·
       실험 <code>08_anchor</code> · 결과표 <code>02_content/results/</code> ·
       수집 2023-11-17(관측) · 2026-12-17(실험)
